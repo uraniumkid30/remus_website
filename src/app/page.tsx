@@ -7,7 +7,7 @@ export default function Home() {
       <Image
         className="relative mb-12"
         src="/icon.png"
-        alt="Next.js Logo"
+        alt="Remus Logo Logo"
         width={60}
         height={60}
         priority
