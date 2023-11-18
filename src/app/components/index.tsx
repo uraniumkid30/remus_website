@@ -1,0 +1,11 @@
+export { default as Register } from './Register';
+export { default as Features } from './Features';
+export { default as Feature } from './Feature';
+export { default as Payments } from './Payments';
+export { default as Hero } from './Hero';
+export { default as Footer } from './Footer';
+export { default as FAQSection } from './FAQSection';
+export { default as FAQ } from './FAQ';
+export { default as FAQList } from './FAQList';
+export { default as Reveal } from './Reveal';
+export { default as FadeIn } from './FadeIn';

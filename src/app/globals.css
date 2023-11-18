@@ -3,25 +3,69 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --foreground-rgb: 0, 0, 0, 0.75;
+  --background: #F8FCFF;
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --foreground-rgb: 255, 255, 255;
     --background-start-rgb: 0, 0, 0;
     --background-end-rgb: 0, 0, 0;
   }
+} */
+
+html {
+  font-family: var(--font-nunito-sans);
 }
 
 body {
+  margin: 0;
+  padding: 0;
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background: var(--background);
+}
+
+h2 {
+  font-family: var(--font-manrope);
+}
+
+.left-moving-div {
+  margin-top: 50%;
+  animation: leftMoveAndFade 5s ease-in-out infinite;
+}
+
+@keyframes leftMoveAndFade {
+  0% {
+    margin-top: 50%;
+  }
+  75% {
+    margin-top: 20%;
+    opacity: 1;
+  }
+  100% {
+    margin-top: 20%;
+    opacity: 0;
+    display: none;
+  }
+}
+
+.right-moving-div {
+  margin-bottom: 50%;
+  animation: rightMoveAndFade 5s ease-in-out infinite;
+}
+
+@keyframes rightMoveAndFade {
+  0% {
+    margin-bottom: 50%;
+  }
+  75% {
+    margin-bottom: 20%;
+    opacity: 1;
+  }
+  100% {
+    margin-bottom: 20%;
+    opacity: 0;
+    display: none;
+  }
 }
