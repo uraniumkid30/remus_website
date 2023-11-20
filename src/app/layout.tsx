@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Nunito, Nunito_Sans, Manrope } from 'next/font/google'
 import { ToastContainer } from 'react-toastify';
+import { Analytics } from '@vercel/analytics/react';
 
 import 'react-toastify/dist/ReactToastify.css';
 import './globals.css'
@@ -48,6 +49,7 @@ export default function RootLayout({
           `}
         </Script>
         {children}
+        <Analytics />
         <ToastContainer className="text-center rounded-xl " />
       </body>
     </html>
