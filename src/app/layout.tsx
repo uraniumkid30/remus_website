@@ -38,6 +38,7 @@ export default function RootLayout({
     <html lang="en" className={`${nunito.variable} ${manrope.variable} ${nunito_sans.variable}`}>
       {/* Google tag (gtag.js)  */}
       <body>
+        {children}
         <Script async src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID}`}></Script>
         <Script id="google-analytics">
           {`
@@ -48,7 +49,6 @@ export default function RootLayout({
               gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID}');
           `}
         </Script>
-        {children}
         <Analytics />
         <ToastContainer className="text-center rounded-xl " />
       </body>

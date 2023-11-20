@@ -8,7 +8,6 @@ const Reveal = ({ children }: { children: JSX.Element }) => {
 
     useEffect(() => {
         if (isInView) {
-            console.log("I am in view");
             control.start("visible")
         }
     }, [isInView])

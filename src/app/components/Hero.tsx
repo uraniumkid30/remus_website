@@ -44,7 +44,6 @@ const Hero = ({ windowWidth }: { windowWidth: number }) => {
 
     useEffect(() => {
         verifyEmail()
-        console.log(email);
     }, [email])
 
 

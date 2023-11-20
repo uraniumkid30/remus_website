@@ -31,8 +31,6 @@ const Register = ({ isLarge }: { isLarge: boolean }) => {
 
     const handleSubmit = () => {
         setIsLoading(true)
-        console.log(name);
-        console.log(email);
 
         toast('You have been added successfully to the waitlist', {
             position: "top-center",
@@ -49,7 +47,6 @@ const Register = ({ isLarge }: { isLarge: boolean }) => {
 
     useEffect(() => {
         verifyEmail()
-        console.log(email);
     }, [email])
 
     let imageWidth
