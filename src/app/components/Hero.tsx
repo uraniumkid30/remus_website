@@ -1,16 +1,59 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { toast } from 'react-toastify';
 
 
 const Hero = ({ windowWidth }: { windowWidth: number }) => {
     const medium = windowWidth >= 650 && windowWidth < 1024
+
+    const [email, setEmail] = useState('')
+    const [disabled, setDisabled] = useState(true)
+    const [isLoading, setIsLoading] = useState(false)
+
+    const verifyEmail = () => {
+        if (!email || email.length < 1) {
+            return setDisabled(true);
+        }
+        const verified = /^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$/.test(email);
+        if (verified === true) {
+            setDisabled(false);
+        } else {
+            setDisabled(true);
+
+        }
+    }
+
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setEmail(event.target.value);
+    }
+
+    const handleSubmit = () => {
+        setIsLoading(true)
+        toast('You have been added successfully to the waitlist', {
+            position: "top-center",
+            autoClose: 3000,
+            hideProgressBar: true,
+            draggable: true,
+            theme: "light",
+        });
+
+        setTimeout(() => {
+            setIsLoading(false)
+        }, 3000);
+    }
+
+    useEffect(() => {
+        verifyEmail()
+        console.log(email);
+    }, [email])
+
 
     let inputBoxStyle
     let inputStyle
     let inputButtonStyle
 
     if (medium) {
-        inputBoxStyle = `flex-row gap-3 `;
+        inputBoxStyle = `flex-row gap-3`;
         inputStyle = `w-2/3 flex-grow`;
         inputButtonStyle = `w-1/2`
     } else if (windowWidth < 650) {
@@ -29,8 +72,8 @@ const Hero = ({ windowWidth }: { windowWidth: number }) => {
                 </p>
                 <h2 className='mt-12 mb-5 text-[#008AED] font-bold text-lg'>Be the first to know</h2>
                 <div className={`flex w-full ${inputBoxStyle}`}>
-                    <input type="email" placeholder='Your email' className={`bg-[#c8deff80] py-4 flex rounded-xl lg:rounded-none mb-3 md:mb-0 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500 ${inputStyle}`} />
-                    <button className={`bg-[#008AED] w-full sm:w-1/2 lg:w-fit lg:px-9 rounded-xl lg:rounded-l-none lg:rounded-r-xl text-white font-semibold text-lg py-4 ${inputButtonStyle}`}>Submit</button>
+                    <input type="email" placeholder='Your email' onChange={handleChange} className={`bg-[#c8deff80] py-4 flex rounded-xl lg:rounded-none mb-3 md:mb-0 px-4 focus:outline-none focus:ring-1 focus:ring-transparent ${inputStyle}`} />
+                    <button disabled={disabled} onClick={handleSubmit} className={`${disabled ? "bg-gray-400" : "bg-[#008AED]"} gap-2 flex items-center justify-center  w-full sm:w-1/2 lg:w-fit lg:px-9 rounded-xl lg:rounded-l-none lg:rounded-r-xl text-white font-semibold text-lg py-4  ${inputButtonStyle}`}>Submit {isLoading ? <span className='loader'></span> : ""}</button>
                 </div>
             </div>
             <div className='mt-14 lg:mt-0 flex relative justify-center flex-1'>

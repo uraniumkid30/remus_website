@@ -5,6 +5,8 @@
 :root {
   --foreground-rgb: 0, 0, 0, 0.75;
   --background: #F8FCFF;
+  --toastify-color-light: #008AED;
+  --toastify-text-color-light: #FFFFFF;
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -69,3 +71,69 @@ h2 {
     display: none;
   }
 }
+
+.loader {
+  position: relative;
+  width: 50px;
+  height: 8px;
+}
+.loader:before , .loader:after{
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 16px 0 #fff;
+  left: 0;
+  top: 0;
+  animation: ballMoveX 1s linear infinite;
+}
+.loader:after {
+  box-shadow: none;
+  transform: translateX(32px) scale(1);
+  z-index: 2;
+  animation: none;
+  animation: trfLoader 1s linear infinite;
+}
+
+@keyframes trfLoader {
+  0% , 5%{
+    transform: translateX(32px) scale(1);
+    background: #FFF;
+  }
+  10%{
+    transform: translateX(32px) scale(1);
+    background: #FBEF35;
+  }
+  40%{
+      transform: translateX(16px) scale(1.5);
+      background: #FBEF35;
+    }
+  90%, 95% {
+    transform: translateX(0px) scale(1);
+    background: #FBEF35;
+  }
+  100% {
+    transform: translateX(0px) scale(1);
+    background: #FFF;
+  }
+}
+@keyframes ballMoveX {
+  0% , 10%{  transform: translateX(0) }
+  90%, 100% { transform: translateX(16px) }
+}
+
+Toastify__toast-container {
+}
+      
+.Toastify__toast {
+  border-radius: 10px;
+  justify-self: center;
+}
+
+.Toastify__close-button{
+  display: none;
+}
+
+  

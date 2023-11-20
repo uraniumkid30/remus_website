@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
 import { Nunito, Nunito_Sans, Manrope } from 'next/font/google'
+import { ToastContainer } from 'react-toastify';
+
+import 'react-toastify/dist/ReactToastify.css';
 import './globals.css'
+import Script from 'next/script';
 
 const nunito = Nunito({
   subsets: ['latin'],
@@ -20,7 +24,7 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: 'Remus App',
+  title: 'Remus',
   description: 'The smartest way to pay',
 }
 
@@ -31,7 +35,21 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${nunito.variable} ${manrope.variable} ${nunito_sans.variable}`}>
-      <body>{children}</body>
+      {/* Google tag (gtag.js)  */}
+      <body>
+        <Script async src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID}`}></Script>
+        <Script id="google-analytics">
+          {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+
+              gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID}');
+          `}
+        </Script>
+        {children}
+        <ToastContainer className="text-center rounded-xl " />
+      </body>
     </html>
   )
 }

@@ -1,7 +1,56 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { toast } from 'react-toastify'
 
 const Register = ({ isLarge }: { isLarge: boolean }) => {
+
+    const [email, setEmail] = useState('')
+    const [name, setName] = useState('')
+    const [disabled, setDisabled] = useState(true)
+    const [isLoading, setIsLoading] = useState(false)
+
+    const verifyEmail = () => {
+        if (!email || email.length < 1) {
+            return setDisabled(true);
+        }
+        const verified = /^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$/.test(email);
+        if (verified !== true) {
+            setDisabled(true);
+        } else {
+            setDisabled(false);
+
+        }
+    }
+
+    const handleEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setEmail(event.target.value);
+    }
+    const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setName(event.target.value);
+    }
+
+    const handleSubmit = () => {
+        setIsLoading(true)
+        console.log(name);
+        console.log(email);
+
+        toast('You have been added successfully to the waitlist', {
+            position: "top-center",
+            autoClose: 3000,
+            hideProgressBar: true,
+            draggable: true,
+            theme: "light",
+        });
+
+        setTimeout(() => {
+            setIsLoading(false)
+        }, 3000);
+    }
+
+    useEffect(() => {
+        verifyEmail()
+        console.log(email);
+    }, [email])
 
     let imageWidth
     let imageHeight
@@ -14,18 +63,19 @@ const Register = ({ isLarge }: { isLarge: boolean }) => {
     }
 
     return (
-        <div className='bg-[#429ffce6] w-full md:w-11/12 md:rounded-2xl lg:w-4/5 mx-auto text-white mt-20 px-5 sm:px-7 relative pt-9 lg:pt-5 pb-32 lg:pb-6'>
+        <div className='bg-[#429ffce6] w-full  md:w-11/12 md:rounded-2xl lg:w-4/5 mx-auto text-white mt-20 px-5 sm:px-7 relative pt-9 lg:pt-5 pb-32 lg:pb-6'>
+            {/* <div className=' w-[350px] h-[350px] hidden lg:block rounded-full bg-[#c8deff33] -z-10 absolute  -top-24 -left-48'></div> */}
             <h2 className='font-bold text-2xl lg:text-4xl mb-5 lg:mb-3'>Sign Up For Early Access</h2>
             <p className='text-base'>Stay in the know. Get notified when we launch.</p>
             <div className='flex flex-col mt-5 lg:mt-3 gap-2'>
                 <label className='text-base font-semibold' htmlFor="name">Name</label>
-                <input className='border w-11/12 lg:w-1/2  border-[#429FFC] focus:outline-none text-black focus:ring-2 focus:ring-[#429FFC] px-4 py-3 rounded-md' type="text" name="name" id="name" />
+                <input onChange={handleNameChange} className='border w-11/12 lg:w-1/2  border-[#429FFC] focus:outline-none text-black focus:ring-2 focus:ring-[#429FFC] px-4 py-3 rounded-md' type="text" name="name" id="name" />
             </div>
             <div className='flex flex-col mt-5 lg:mt-3 gap-2'>
                 <label className='text-base font-semibold' htmlFor="email">Email</label>
-                <input className='border w-11/12 lg:w-1/2 border-[#429FFC] focus:outline-none text-black focus:ring-2 focus:ring-[#429FFC] px-4 py-3 rounded-md' type="text" name="email" id="email" />
+                <input onChange={handleEmailChange} className='border w-11/12 lg:w-1/2 border-[#429FFC] focus:outline-none text-black focus:ring-2 focus:ring-[#429FFC] px-4 py-3 rounded-md' type="text" name="email" id="email" />
             </div>
-            <button className='mt-16 lg:mt-6 px-6 py-3 rounded-lg bg-[#008AED]' type="submit">Submit</button>
+            <button disabled={disabled || !name} onClick={handleSubmit} className={`${(disabled || !name) ? "bg-gray-400" : "bg-[#008AED]"} mt-16 lg:mt-6 px-6 py-3 flex w-fit items-center justify-center gap-2 rounded-lg`} type="submit">Submit {isLoading ? <span className='loader'></span> : ""}</button>
             <div className='absolute z-10 right-1 lg:right-7 xl:right-12 bottom-0'>
                 <Image
                     src="/signup_img.png"

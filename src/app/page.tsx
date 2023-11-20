@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { FAQSection, Features, Footer, Hero, Payments, Register, Reveal } from './components'
 
+
 export default function Home() {
 
   const [windowWidth, setWindowWidth] = useState(0);
@@ -32,9 +33,6 @@ export default function Home() {
   // Example usage
   const isMobile = windowWidth < 768;
   const isLarge = windowWidth > 1023;
-
-  console.log(isMobile);
-  console.log(windowWidth);
 
 
 

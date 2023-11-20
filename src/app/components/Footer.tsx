@@ -3,7 +3,6 @@ import Image from 'next/image'
 
 
 const Footer = ({ isMobile }: { isMobile: boolean }) => {
-    console.log(isMobile);
 
     let iconSize
     let logoWidth
