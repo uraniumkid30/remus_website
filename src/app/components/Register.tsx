@@ -1,13 +1,17 @@
+
+
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { toast } from 'react-toastify'
+import { useMutation } from 'react-query'
+import axios, { AxiosError } from 'axios'
 
 const Register = ({ isLarge }: { isLarge: boolean }) => {
 
     const [email, setEmail] = useState('')
     const [name, setName] = useState('')
     const [disabled, setDisabled] = useState(true)
-    const [isLoading, setIsLoading] = useState(false)
+    // const [isLoading, setIsLoading] = useState(false)
 
     const verifyEmail = () => {
         if (!email || email.length < 1) {
@@ -29,21 +33,40 @@ const Register = ({ isLarge }: { isLarge: boolean }) => {
         setName(event.target.value);
     }
 
-    const handleSubmit = () => {
-        setIsLoading(true)
+    // const handleSubmit = () => {
 
-        toast('You have been added successfully to the waitlist', {
-            position: "top-center",
-            autoClose: 3000,
-            hideProgressBar: true,
-            draggable: true,
-            theme: "light",
-        });
 
-        setTimeout(() => {
-            setIsLoading(false)
-        }, 3000);
-    }
+    // }
+
+    const { mutate, isLoading } = useMutation(
+        () => axios.post("https://next-auth-backend.vercel.app/api/users/subscribe", { name, email }),
+        {
+            onSuccess: ({ data }) => {
+                console.log(data.message);
+                toast(data.message, {
+                    position: "top-center",
+                    autoClose: 3000,
+                    hideProgressBar: true,
+                    draggable: true,
+                    theme: "light",
+                });
+                console.log('subscrubed');
+
+            },
+            onError: (error: AxiosError) => {
+                console.error(error.message);
+                toast(error.message, {
+                    position: "top-center",
+                    autoClose: 3000,
+                    hideProgressBar: true,
+                    draggable: true,
+                    theme: "light",
+                });
+            },
+        }
+    );
+
+
 
     useEffect(() => {
         verifyEmail()
@@ -72,7 +95,7 @@ const Register = ({ isLarge }: { isLarge: boolean }) => {
                 <label className='text-base font-semibold' htmlFor="email">Email</label>
                 <input onChange={handleEmailChange} className='border w-11/12 lg:w-1/2 border-[#429FFC] focus:outline-none text-black focus:ring-2 focus:ring-[#429FFC] px-4 py-3 rounded-md' type="text" name="email" id="email" />
             </div>
-            <button disabled={disabled || !name} onClick={handleSubmit} className={`${(disabled || !name) ? "bg-gray-400" : "bg-[#008AED]"} mt-16 lg:mt-6 px-6 py-3 flex w-fit items-center justify-center gap-2 rounded-lg`} type="submit">Submit {isLoading ? <span className='loader'></span> : ""}</button>
+            <button disabled={disabled || !name} onClick={() => mutate()} className={`${(disabled || !name) ? "bg-gray-400" : "bg-[#008AED]"} mt-16 lg:mt-6 px-6 py-3 flex w-fit items-center justify-center gap-2 rounded-lg`} type="submit">Submit {isLoading ? <span className='loader'></span> : ""}</button>
             <div className='absolute z-10 right-1 lg:right-7 xl:right-12 bottom-0'>
                 <Image
                     src="/signup_img.png"
