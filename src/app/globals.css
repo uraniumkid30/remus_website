@@ -32,6 +32,10 @@ h2 {
   font-family: var(--font-manrope);
 }
 
+button {
+  transition: width 3s linear;
+}
+
 .left-moving-div {
   margin-top: 50%;
   animation: leftMoveAndFade 5s ease-in-out infinite;

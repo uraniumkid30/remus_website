@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { toast } from 'react-toastify';
+import { Slide, toast } from 'react-toastify';
+import { useMutation } from 'react-query';
+import axios, { AxiosError } from 'axios';
 
 
 const Hero = ({ windowWidth }: { windowWidth: number }) => {
@@ -8,7 +10,6 @@ const Hero = ({ windowWidth }: { windowWidth: number }) => {
 
     const [email, setEmail] = useState('')
     const [disabled, setDisabled] = useState(true)
-    const [isLoading, setIsLoading] = useState(false)
 
     const verifyEmail = () => {
         if (!email || email.length < 1) {
@@ -27,20 +28,39 @@ const Hero = ({ windowWidth }: { windowWidth: number }) => {
         setEmail(event.target.value);
     }
 
-    const handleSubmit = () => {
-        setIsLoading(true)
-        toast('You have been added successfully to the waitlist', {
-            position: "top-center",
-            autoClose: 3000,
-            hideProgressBar: true,
-            draggable: true,
-            theme: "light",
-        });
+    const { mutate, isLoading } = useMutation(
+        () => axios.post("https://next-auth-backend.vercel.app/api/users/subscribe", { email }),
+        {
+            onSuccess: ({ data }) => {
+                console.log(data.message);
+                toast(data.message, {
+                    toastId: "register_success",
+                    position: "top-center",
+                    transition: Slide,
+                    autoClose: 3000,
+                    hideProgressBar: true,
+                    draggable: true,
+                    theme: "light",
+                });
+                console.log('subscribed');
 
-        setTimeout(() => {
-            setIsLoading(false)
-        }, 3000);
-    }
+            },
+            onError: (error: AxiosError) => {
+                console.error(error.message);
+                toast(error.message, {
+                    toastId: "register_fail",
+                    transition: Slide,
+                    position: "top-center",
+                    autoClose: 3000,
+                    hideProgressBar: true,
+                    draggable: true,
+                    theme: "light",
+                    pauseOnHover: false,
+                    className: 'bg-red-400'
+                });
+            },
+        }
+    );
 
     useEffect(() => {
         verifyEmail()
@@ -72,7 +92,7 @@ const Hero = ({ windowWidth }: { windowWidth: number }) => {
                 <h2 className='mt-12 mb-5 text-[#008AED] font-bold text-lg'>Be the first to know</h2>
                 <div className={`flex w-full ${inputBoxStyle}`}>
                     <input type="email" placeholder='Your email' onChange={handleChange} className={`bg-[#c8deff80] py-4 flex rounded-xl lg:rounded-none mb-3 md:mb-0 px-4 focus:outline-none focus:ring-1 focus:ring-transparent ${inputStyle}`} />
-                    <button disabled={disabled} onClick={handleSubmit} className={`${disabled ? "bg-gray-400" : "bg-[#008AED]"} gap-2 flex items-center justify-center  w-full sm:w-1/2 lg:w-fit lg:px-9 rounded-xl lg:rounded-l-none lg:rounded-r-xl text-white font-semibold text-lg py-4  ${inputButtonStyle}`}>Submit {isLoading ? <span className='loader'></span> : ""}</button>
+                    <button disabled={disabled} onClick={() => mutate()} className={`${disabled ? "bg-gray-400" : "bg-[#008AED]"} gap-2 flex items-center justify-center  w-full sm:w-1/2 lg:w-fit lg:px-9 rounded-xl lg:rounded-l-none lg:rounded-r-xl text-white font-semibold text-lg py-4  ${inputButtonStyle}`}>Submit {isLoading ? <span className='loader'></span> : ""}</button>
                 </div>
             </div>
             <div className='mt-14 lg:mt-0 flex relative justify-center flex-1'>

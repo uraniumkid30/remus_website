@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { toast } from 'react-toastify'
+import { Slide, toast } from 'react-toastify'
 import { useMutation } from 'react-query'
 import axios, { AxiosError } from 'axios'
 
@@ -44,23 +44,29 @@ const Register = ({ isLarge }: { isLarge: boolean }) => {
             onSuccess: ({ data }) => {
                 console.log(data.message);
                 toast(data.message, {
+                    toastId: "register_success",
                     position: "top-center",
+                    transition: Slide,
                     autoClose: 3000,
                     hideProgressBar: true,
                     draggable: true,
                     theme: "light",
                 });
-                console.log('subscrubed');
+                console.log('subscribed');
 
             },
             onError: (error: AxiosError) => {
                 console.error(error.message);
                 toast(error.message, {
+                    toastId: "register_fail",
+                    transition: Slide,
                     position: "top-center",
                     autoClose: 3000,
                     hideProgressBar: true,
                     draggable: true,
                     theme: "light",
+                    pauseOnHover: false,
+                    className: 'bg-red-400'
                 });
             },
         }
@@ -95,7 +101,7 @@ const Register = ({ isLarge }: { isLarge: boolean }) => {
                 <label className='text-base font-semibold' htmlFor="email">Email</label>
                 <input onChange={handleEmailChange} className='border w-11/12 lg:w-1/2 border-[#429FFC] focus:outline-none text-black focus:ring-2 focus:ring-[#429FFC] px-4 py-3 rounded-md' type="text" name="email" id="email" />
             </div>
-            <button disabled={disabled || !name} onClick={() => mutate()} className={`${(disabled || !name) ? "bg-gray-400" : "bg-[#008AED]"} mt-16 lg:mt-6 px-6 py-3 flex w-fit items-center justify-center gap-2 rounded-lg`} type="submit">Submit {isLoading ? <span className='loader'></span> : ""}</button>
+            <button disabled={disabled || !name} onClick={() => mutate()} className={`${(disabled || !name) ? "bg-gray-400" : "bg-[#008AED]"} mt-16 lg:mt-6 px-6 py-3 flex  items-center justify-center gap-2 rounded-lg`} type="submit">Submit {isLoading ? <span className='loader'></span> : ""}</button>
             <div className='absolute z-10 right-1 lg:right-7 xl:right-12 bottom-0'>
                 <Image
                     src="/signup_img.png"

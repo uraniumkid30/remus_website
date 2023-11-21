@@ -50,7 +50,7 @@ export default function RootLayout({
           `}
         </Script>
         <Analytics />
-        <ToastContainer className="text-center rounded-xl " />
+        <ToastContainer className="text-center md:rounded-xl md:w-fit md:min-w-[100px]" />
       </body>
     </html>
   )
