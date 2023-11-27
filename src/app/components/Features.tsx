@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { FadeIn, Feature } from '.'
+import { FadeIn, Feature, ScaleInOut } from '.'
 import 'animate.css';
 
 
@@ -21,7 +21,7 @@ const Features = ({ isLarge }: { isLarge: boolean }) => {
     const featureObj = [
         {
             title: 'Secure Payments',
-            description: 'Your transactions are fortified with the highest level of security, ensuring you peace of mind with every payment..',
+            description: 'Your transactions are highly secured, ensuring you peace of mind with every payment.',
             iconName: '/secure.svg'
         },
         {
@@ -48,13 +48,13 @@ const Features = ({ isLarge }: { isLarge: boolean }) => {
 
 
     return (
-        <div className='mt-16 px-5 sm:px-7 xl:w-[950px] xl:mx-auto xl:px-0'>
+        <div className='mt-32 px-5 sm:px-7 xl:w-[950px] xl:mx-auto xl:px-0'>
             <h2 className='text-black md:text-center md:text-3xl lg:text-4xl xl:text-[40px] lg:font-extrabold font-bold text-2xl mb-9'>The Exceptional Way to Move Money...</h2>
             <>
                 {
                     isLarge && (
                         <div className='relative flex'>
-                            <div className='absolute w-1/2  top-7 xl:top-12'>
+                            <div className='absolute -left-5  top-7 xl:top-12'>
                                 <FadeIn>
                                     <Feature
                                         isLarge={isLarge}
@@ -65,7 +65,7 @@ const Features = ({ isLarge }: { isLarge: boolean }) => {
                                     />
                                 </FadeIn>
                             </div>
-                            <div className='absolute right-0  top-[40%]'>
+                            <div className='absolute right-5  top-[40%]'>
                                 <FadeIn>
                                     <Feature
                                         isLarge={isLarge}
@@ -76,7 +76,7 @@ const Features = ({ isLarge }: { isLarge: boolean }) => {
                                     />
                                 </FadeIn>
                             </div>
-                            <div className='absolute w-1/2  bottom-7 xl:bottom-20'>
+                            <div className='absolute -left-5 bottom-7 xl:bottom-20'>
                                 <FadeIn>
                                     <Feature
                                         isLarge={isLarge}
@@ -96,13 +96,15 @@ const Features = ({ isLarge }: { isLarge: boolean }) => {
                 }
                 {!isLarge && (
                     <>
-                        <Feature
-                            key={currentFeature.iconName}
-                            title={currentFeature.title}
-                            description={currentFeature.description}
-                            iconName={currentFeature.iconName}
-                            isLarge={isLarge}
-                        />
+                        <ScaleInOut>
+                            <Feature
+                                key={currentFeature.iconName}
+                                title={currentFeature.title}
+                                description={currentFeature.description}
+                                iconName={currentFeature.iconName}
+                                isLarge={isLarge}
+                            />
+                        </ScaleInOut>
                         <div className='mt-7 relative'>
                             <div className=' w-[350px] h-[350px] rounded-full bg-[#c8deff33] -z-10 absolute left-1/2 transform -translate-x-1/2'></div>
                             <Image src="/features_img.png" alt="Features image" width={212} height={460} className='mx-auto' />

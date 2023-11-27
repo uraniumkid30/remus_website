@@ -1,14 +1,20 @@
+"use client"
+
 import Image from 'next/image'
-import React from 'react'
+import React, { useState } from 'react'
 
 const FAQ = ({ question, answer }: { question: string, answer: string }) => {
+    const [open, setOpen] = useState(false)
+
     return (
-        <div className=' border border-[#00000080] bg-opacity-30 bg-white rounded-lg px-3 py-5 mb-3 lg:mb-5'>
-            <div className='flex justify-between items-center'>
+        <div className='faq border border-[#00000080] bg-opacity-30 bg-white rounded-lg p-5 mb-3 lg:mb-5'>
+            <div onClick={() => setOpen(prev => !prev)} className='flex justify-between items-center'>
                 <p className='text-sm lg:text-xl text-black '>{question}</p>
-                <Image src="/plus.svg" alt='plus icon' width={20} height={20} />
+                <Image src={open ? "/minus.svg" : "/plus.svg"} alt='plus icon' width={20} height={20} />
             </div>
-            <div></div>
+            {open && <div className='faq'>
+                <p className='text-sm mt-5 lg:text-xl text-black'>{answer}</p>
+            </div>}
         </div>
     )
 }

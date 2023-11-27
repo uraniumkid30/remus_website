@@ -9,3 +9,4 @@ export { default as FAQ } from './FAQ';
 export { default as FAQList } from './FAQList';
 export { default as Reveal } from './Reveal';
 export { default as FadeIn } from './FadeIn';
+export { default as ScaleInOut } from './ScaleInOut';

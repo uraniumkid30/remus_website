@@ -5,8 +5,8 @@
 :root {
   --foreground-rgb: 0, 0, 0, 0.75;
   --background: #F8FCFF;
-  --toastify-color-light: #008AED;
-  --toastify-text-color-light: #FFFFFF;
+  --toastify-color-light: #d1ebfd;
+  --toastify-text-color-light: #008AED;
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -33,7 +33,10 @@ h2 {
 }
 
 button {
-  transition: width 3s linear;
+  transition: width 0.3s linear;
+}
+.faq {
+  transition: height 1s linear;
 }
 
 .left-moving-div {

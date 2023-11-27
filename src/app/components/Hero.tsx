@@ -1,8 +1,34 @@
-import React, { useEffect, useState } from 'react'
+import React, { ReactNode, useEffect, useState } from 'react'
 import Image from 'next/image'
 import { Slide, toast } from 'react-toastify';
 import { useMutation } from 'react-query';
 import axios, { AxiosError } from 'axios';
+
+export const SuccessToastMsg = (): ReactNode => {
+    return (
+        <div className='flex gap-3 items-center justify-center'>
+            <Image src="/success_toast.svg" alt="toast image" width={50} height={50} className='' />
+            <p>Awesome! You’ve been added to the waitlist.</p>
+
+        </div>
+    )
+}
+
+export const ErrorToastMsg = ({ errorMessage }: { errorMessage: string; }) => {
+    let message = '';
+    if (!errorMessage) {
+        message = "Oops! Something went wrong, Please try again."
+    } else {
+        message = errorMessage
+    }
+    return (
+        <div className='flex gap-3 bg-red-200 items-center justify-center'>
+            <Image src="/error_toast.svg" alt="toast image" width={50} height={50} className='' />
+            <p className='text-[#FF1111] tracking-wider font-bold'>{message}</p>
+
+        </div>
+    )
+}
 
 
 const Hero = ({ windowWidth }: { windowWidth: number }) => {
@@ -29,11 +55,11 @@ const Hero = ({ windowWidth }: { windowWidth: number }) => {
     }
 
     const { mutate, isLoading } = useMutation(
-        () => axios.post("https://next-auth-backend.vercel.app/api/users/subscribe", { email }),
+        () => axios.post("/api/subscribe", { email }),
         {
             onSuccess: ({ data }) => {
                 console.log(data.message);
-                toast(data.message, {
+                toast(SuccessToastMsg, {
                     toastId: "register_success",
                     position: "top-center",
                     transition: Slide,
@@ -42,12 +68,12 @@ const Hero = ({ windowWidth }: { windowWidth: number }) => {
                     draggable: true,
                     theme: "light",
                 });
-                console.log('subscribed');
 
             },
-            onError: (error: AxiosError) => {
-                console.error(error.message);
-                toast(error.message, {
+            onError: (error: any) => {
+                console.log(error.response.data.message);
+                const message = error.response.data.message;
+                toast(<ErrorToastMsg errorMessage={message} />, {
                     toastId: "register_fail",
                     transition: Slide,
                     position: "top-center",
@@ -56,7 +82,7 @@ const Hero = ({ windowWidth }: { windowWidth: number }) => {
                     draggable: true,
                     theme: "light",
                     pauseOnHover: false,
-                    className: 'bg-red-400'
+                    className: 'bg-red-200'
                 });
             },
         }
@@ -89,10 +115,10 @@ const Hero = ({ windowWidth }: { windowWidth: number }) => {
                 <p className='text-base w-full sm:w-3/4'>Redefine the way you move money with Remus. Experience
                     lightning-fast transactions with the power of a simple scan.
                 </p>
-                <h2 className='mt-12 mb-5 text-[#008AED] font-bold text-lg'>Be the first to know</h2>
+                <h2 className='mt-12 mb-5  text-[#008AED] font-bold text-lg'>Be the first to know</h2>
                 <div className={`flex w-full ${inputBoxStyle}`}>
                     <input type="email" placeholder='Your email' onChange={handleChange} className={`bg-[#c8deff80] py-4 flex rounded-xl lg:rounded-none mb-3 md:mb-0 px-4 focus:outline-none focus:ring-1 focus:ring-transparent ${inputStyle}`} />
-                    <button disabled={disabled} onClick={() => mutate()} className={`${disabled ? "bg-gray-400" : "bg-[#008AED]"} gap-2 flex items-center justify-center  w-full sm:w-1/2 lg:w-fit lg:px-9 rounded-xl lg:rounded-l-none lg:rounded-r-xl text-white font-semibold text-lg py-4  ${inputButtonStyle}`}>Submit {isLoading ? <span className='loader'></span> : ""}</button>
+                    <button disabled={disabled} onClick={() => mutate()} className={`${(disabled && email.length > 0) ? "bg-[#B9E2FF]" : "bg-[#008AED]"} gap-2 flex items-center justify-center  w-full sm:w-1/2 lg:w-fit lg:px-9 rounded-xl lg:rounded-l-none lg:rounded-r-xl text-white font-semibold text-lg py-4  ${inputButtonStyle}`}>Submit {isLoading ? <span className='loader'></span> : ""}</button>
                 </div>
             </div>
             <div className='mt-14 lg:mt-0 flex relative justify-center flex-1'>
