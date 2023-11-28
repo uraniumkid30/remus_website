@@ -19,7 +19,7 @@ const Footer = ({ isMobile }: { isMobile: boolean }) => {
 
     return (
         <div className='mt-auto bg-white flex items-center justify-between pl-5 pr-2 md:pr-7 md:pl-12 py-7'>
-            <Image src="/remus_logo.png" alt='' width={logoWidth} height={logoHeight} />
+            <Image src="/remus_logo.svg" alt='' width={logoWidth} height={logoHeight} />
             <div className=' flex gap-6'>
                 <Image src="/linkedIn.svg" alt='' width={iconSize} height={iconSize} />
                 <Image src="/facebook.svg" alt='' width={iconSize} height={iconSize} />
