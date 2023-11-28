@@ -118,7 +118,7 @@ const Hero = ({ windowWidth }: { windowWidth: number }) => {
                 <h2 className='mt-12 mb-5  text-[#008AED] font-bold text-lg'>Be the first to know</h2>
                 <div className={`flex w-full ${inputBoxStyle}`}>
                     <input type="email" placeholder='Your email' onChange={handleChange} className={`bg-[#c8deff80] py-4 flex rounded-xl lg:rounded-none mb-3 md:mb-0 px-4 focus:outline-none focus:ring-1 focus:ring-transparent ${inputStyle}`} />
-                    <button disabled={disabled} onClick={() => mutate()} className={`${(disabled && email.length > 0) ? "bg-[#B9E2FF]" : "bg-[#008AED]"} gap-2 flex items-center justify-center  w-full sm:w-1/2 lg:w-fit lg:px-9 rounded-xl lg:rounded-l-none lg:rounded-r-xl text-white font-semibold text-lg py-4  ${inputButtonStyle}`}>Submit {isLoading ? <span className='loader'></span> : ""}</button>
+                    <button disabled={disabled} onClick={() => mutate()} className={`${(disabled && email.length > 0) ? "bg-[#B9E2FF]" : "bg-[#008AED]"} gap-2 flex items-center justify-center cursor-pointer  w-full sm:w-1/2 lg:w-fit lg:px-9 rounded-xl lg:rounded-l-none lg:rounded-r-xl text-white font-semibold text-lg py-4  ${inputButtonStyle}`}>Submit {isLoading ? <span className='loader'></span> : ""}</button>
                 </div>
             </div>
             <div className='mt-14 lg:mt-0 flex relative justify-center flex-1'>

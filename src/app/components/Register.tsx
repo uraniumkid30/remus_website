@@ -103,7 +103,7 @@ const Register = ({ isLarge }: { isLarge: boolean }) => {
                 <label className='text-base font-semibold' htmlFor="email">Email</label>
                 <input onChange={handleEmailChange} className='border w-11/12 lg:w-1/2 border-[#429FFC] focus:outline-none text-black focus:ring-2 focus:ring-[#429FFC] px-4 py-3 rounded-md' type="text" name="email" id="email" />
             </div>
-            <button disabled={disabled || !name} onClick={() => mutate()} className={`${(disabled && email.length > 0) ? "bg-[#B9E2FF]" : "bg-[#008AED]"} mt-16 lg:mt-6 px-7 py-2 flex  items-center justify-center gap-2 rounded-lg`} type="submit">Submit {isLoading ? <span className='loader'></span> : ""}</button>
+            <button disabled={disabled || !name} onClick={() => mutate()} className={`${(disabled && email.length > 0) ? "bg-[#B9E2FF]" : "bg-[#008AED]"} mt-16 lg:mt-6 px-7 py-2 flex  items-center justify-center cursor-pointer gap-2 rounded-lg`} type="submit">Submit {isLoading ? <span className='loader'></span> : ""}</button>
             <div className='absolute z-10 -right-3 lg:-right-7 xl:right-7 bottom-0'>
                 <Image
                     src="/Register.svg"
