@@ -17,7 +17,7 @@ const Payments = ({ isLarge }: { isLarge: boolean }) => {
 
   return (
     <div className=' px-5 sm:px-7 mt-16 lg:flex lg:gap-x-7 lg:items-center'>
-      <div className='shrink-0 lg:mr-7 xl:mr-9'>
+      <div className='shrink-0 lg:mr-7 xl:mr-12'>
         <h2 className='lg:hidden text-4xl font-bold text-black'>Smart Payments, Faster Transactions</h2>
         <div className={`w-[${iconSize + 5}px] h-[${iconSize + 5}px] relative my-7 lg:my-0`}>
           <Image src="/barcode_wrapper.png" alt="Transaction image" width={iconSize} height={iconSize} className='mx-auto animate__animated animate__pulse animate__infinite animate__slow shrink-0 '></Image>
