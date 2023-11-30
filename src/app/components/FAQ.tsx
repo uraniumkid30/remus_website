@@ -13,7 +13,7 @@ const FAQ = ({ question, answer }: { question: string, answer: string }) => {
                 <Image src={open ? "/minus.svg" : "/plus.svg"} alt='plus icon' width={20} height={20} />
             </div>
             {open && <div className='faq'>
-                <p className='text-sm mt-5 lg:text-xl text-black'>{answer}</p>
+                <p className='text-sm  mt-5 lg:text-lg text-black'>{answer}</p>
             </div>}
         </div>
     )
