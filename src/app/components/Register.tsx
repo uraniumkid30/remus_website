@@ -93,7 +93,7 @@ const Register = ({ isLarge }: { isLarge: boolean }) => {
     return (
         <div className='bg-[#429ffce6] w-full  md:w-11/12 md:rounded-2xl lg:w-4/5 mx-auto text-white mt-32 px-5 sm:px-7 relative pt-9 lg:pt-5 pb-32 lg:pb-6'>
             {/* <div className=' w-[350px] h-[350px] hidden lg:block rounded-full bg-[#c8deff33] -z-10 absolute  -top-24 -left-48'></div> */}
-            <h2 className='font-bold text-2xl lg:text-4xl mb-5 lg:mb-3'>Sign Up For Early Access</h2>
+            <h2 className='font-bold text-2xl lg:text-4xl mb-2 lg:mb-3'>Sign Up For Early Access</h2>
             <p className='text-base'>Stay in the know. Get notified when we launch.</p>
             <div className='flex flex-col mt-5 lg:mt-3 gap-2'>
                 <label className='text-base font-semibold' htmlFor="name">Name</label>
